@@ -23,7 +23,7 @@ def peak(w, y):
 
 def verify(path, digest, device):
     records = list(map(json.loads, path.open()))
-    assert [r["id"] for r in records] == json.load(open("bonus6/panels.json"))[
+    assert [r["id"] for r in records] == json.load(open("waveform/panels.json"))[
         "reserve"
     ]
     assert len(records) == 200
@@ -59,7 +59,7 @@ def main():
     if a.split == "test":
         rows = [r for r in data if r["split"] == "test"]
     else:
-        ids = json.load(open("bonus6/panels.json"))[a.split]
+        ids = json.load(open("waveform/panels.json"))[a.split]
         valid = {r["id"]: r for r in data if r["split"] == "valid"}
         rows = [valid[i] for i in ids]
     assert len(rows) == dict(dev=40, select=60, reserve=200, test=651)[a.split]

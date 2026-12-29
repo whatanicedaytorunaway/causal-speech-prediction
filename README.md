@@ -84,7 +84,7 @@ The first script checks the codec results and prints `All checks passed`. The se
 
 - [speechpred](speechpred) contains the codec language models and rolling evaluation.
 - [autodl_fac](autodl_fac) contains the one-hop training pipeline, model selection and ablations.
-- [waveform](waveform) contains the spectral recipe, inference and evaluation. The numbered `bonus*` directories retain the original training-stage names referenced by the recipe.
+- [waveform](waveform) contains the spectral recipe, inference and evaluation. [Training code](waveform/training) is grouped by model, loss and training stage. The [recipe](waveform/recipe.json) records the order and settings.
 - [tests](tests) checks causality, frame alignment, data integrity and model selection. Run `python -m unittest discover -s tests -v` in the full environment.
 
-This course research project includes per-utterance measurements and corpus identifiers. The private release holds six trained predictors. Recordings and third-party pretrained weights are excluded. The included Amphion code retains its [upstream license](artifacts/sources/amphion/LICENSE). See [sources and acknowledgments](docs/SOURCES.md) for the dataset, prior work, third-party components and use of OpenAI Codex.
+This course research project includes per-utterance measurements and corpus identifiers. The [model release](https://github.com/whatanicedaytorunaway/causal-speech-prediction/releases/tag/v1.0.0) holds six trained predictors. Recordings and third-party pretrained weights are excluded. The included Amphion code retains its [upstream license](artifacts/sources/amphion/LICENSE). See [sources and acknowledgments](docs/SOURCES.md) for the dataset, prior work, third-party components and use of OpenAI Codex.

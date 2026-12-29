@@ -1,8 +1,7 @@
 {
-  "bonus7/cuda/30000.pt": {
-    "script": "bonus7/fit.py",
+  "runs/spectral/base/30000.pt": {
     "args": {
-      "out": "bonus7/cuda",
+      "out": "runs/spectral/base",
       "device": "cuda",
       "width": 192,
       "depth": 12,
@@ -19,12 +18,12 @@
       "seed": 7251,
       "init": ""
     },
-    "sha256": "1f3fcb4cc4dd55c21bdfcdff88c5cfbeaf7a6b66b4e683c85a44648ce3b5bcab"
+    "sha256": "1f3fcb4cc4dd55c21bdfcdff88c5cfbeaf7a6b66b4e683c85a44648ce3b5bcab",
+    "module": "waveform.training.stages.base"
   },
-  "bonus7/adv/15000.pt": {
-    "script": "bonus7/fit.py",
+  "runs/spectral/adversarial/15000.pt": {
     "args": {
-      "out": "bonus7/adv",
+      "out": "runs/spectral/adversarial",
       "device": "cuda",
       "width": 192,
       "depth": 12,
@@ -39,14 +38,14 @@
       "elc": 0.6,
       "gan": 0.06,
       "seed": 7251,
-      "init": "bonus7/cuda/30000.pt"
+      "init": "runs/spectral/base/30000.pt"
     },
-    "sha256": "d92b736c35d07d528e74085a6a3ac69c81f1b65c175668dbf7c0e55cf591b833"
+    "sha256": "d92b736c35d07d528e74085a6a3ac69c81f1b65c175668dbf7c0e55cf591b833",
+    "module": "waveform.training.stages.base"
   },
-  "bonus14/joint/9000.pt": {
-    "script": "bonus14/train14.py",
+  "runs/spectral/joint/9000.pt": {
     "args": {
-      "out": "bonus14/joint",
+      "out": "runs/spectral/joint",
       "device": "cuda",
       "width": 192,
       "depth": 12,
@@ -61,14 +60,14 @@
       "elc": 0.6,
       "gan": 0.025,
       "seed": 7251,
-      "init": "bonus7/adv/15000.pt"
+      "init": "runs/spectral/adversarial/15000.pt"
     },
-    "sha256": "b9e0af74542806984d14ad05db7bd43850db829a43e5c51d9e471b3b3d8fdf88"
+    "sha256": "b9e0af74542806984d14ad05db7bd43850db829a43e5c51d9e471b3b3d8fdf88",
+    "module": "waveform.training.stages.joint"
   },
-  "bonus19/mixed/2500.pt": {
-    "script": "bonus19/train19.py",
+  "runs/spectral/fine_tune/2500.pt": {
     "args": {
-      "out": "bonus19/mixed",
+      "out": "runs/spectral/fine_tune",
       "device": "mps",
       "width": 192,
       "depth": 12,
@@ -83,14 +82,14 @@
       "elc": 0.6,
       "gan": 0.035,
       "seed": 7499,
-      "init": "bonus14/joint/9000.pt"
+      "init": "runs/spectral/joint/9000.pt"
     },
-    "sha256": "623f595dae7fc4d7e1f99fdce0142e480b1826d538d64f67f243a1b1e1528032"
+    "sha256": "623f595dae7fc4d7e1f99fdce0142e480b1826d538d64f67f243a1b1e1528032",
+    "module": "waveform.training.stages.fine_tune"
   },
-  "bonus20/mixed/2500.pt": {
-    "script": "bonus20/train20.py",
+  "runs/spectral/background/2500.pt": {
     "args": {
-      "out": "bonus20/mixed",
+      "out": "runs/spectral/background",
       "device": "mps",
       "width": 192,
       "depth": 12,
@@ -105,14 +104,14 @@
       "elc": 0.6,
       "gan": 0.065,
       "seed": 7943,
-      "init": "bonus19/mixed/2500.pt"
+      "init": "runs/spectral/fine_tune/2500.pt"
     },
-    "sha256": "2758ef51dae7ae29360ad9ca160db58085ed55f4eb64cd6c0cb4ff6d9769f278"
+    "sha256": "2758ef51dae7ae29360ad9ca160db58085ed55f4eb64cd6c0cb4ff6d9769f278",
+    "module": "waveform.training.stages.background"
   },
-  "bonus21/mixed/2500.pt": {
-    "script": "bonus21/train21.py",
+  "runs/spectral/extended/2500.pt": {
     "args": {
-      "out": "bonus21/mixed",
+      "out": "runs/spectral/extended",
       "device": "mps",
       "width": 192,
       "depth": 12,
@@ -127,14 +126,14 @@
       "elc": 0.6,
       "gan": 0.065,
       "seed": 7987,
-      "init": "bonus20/mixed/2500.pt"
+      "init": "runs/spectral/background/2500.pt"
     },
-    "sha256": "d2d6b830f44c19e7068f63c9d94ad2fe6096e92f273aa56b38b32c1d9554f30a"
+    "sha256": "d2d6b830f44c19e7068f63c9d94ad2fe6096e92f273aa56b38b32c1d9554f30a",
+    "module": "waveform.training.stages.extended"
   },
-  "bonus32/long/3600.pt": {
-    "script": "bonus32/train32.py",
+  "runs/spectral/long_context/3600.pt": {
     "args": {
-      "out": "bonus32/long",
+      "out": "runs/spectral/long_context",
       "device": "cuda",
       "width": 192,
       "depth": 12,
@@ -149,14 +148,14 @@
       "elc": 0.6,
       "gan": 0.095,
       "seed": 9137,
-      "init": "bonus21/mixed/2500.pt"
+      "init": "runs/spectral/extended/2500.pt"
     },
-    "sha256": "cf53f73709b3e9c64352b7d2c76269e3f70096e8dd19f26a5e22eab950f09984"
+    "sha256": "cf53f73709b3e9c64352b7d2c76269e3f70096e8dd19f26a5e22eab950f09984",
+    "module": "waveform.training.stages.long_context"
   },
-  "bonus37/perceptual/3194.pt": {
-    "script": "bonus37/train37.py",
+  "runs/spectral/feature_matching/3194.pt": {
     "args": {
-      "out": "bonus37/perceptual",
+      "out": "runs/spectral/feature_matching",
       "device": "mps",
       "width": 192,
       "depth": 12,
@@ -171,14 +170,14 @@
       "elc": 0.6,
       "gan": 0.113,
       "seed": 9456,
-      "init": "bonus32/long/3600.pt"
+      "init": "runs/spectral/long_context/3600.pt"
     },
-    "sha256": "ecfaa586fc6dfad5fe5613a04e1236694e3966d2a80fad0071fdbdbf7f702792"
+    "sha256": "ecfaa586fc6dfad5fe5613a04e1236694e3966d2a80fad0071fdbdbf7f702792",
+    "module": "waveform.training.stages.feature_matching"
   },
-  "bonus40/contrast/3194.pt": {
-    "script": "bonus40/train40.py",
+  "runs/spectral/contrast/3194.pt": {
     "args": {
-      "out": "bonus40/contrast",
+      "out": "runs/spectral/contrast",
       "device": "mps",
       "width": 192,
       "depth": 12,
@@ -193,15 +192,16 @@
       "elc": 0.6,
       "gan": 0.155,
       "seed": 9511,
-      "init": "bonus32/long/3600.pt"
+      "init": "runs/spectral/long_context/3600.pt"
     },
-    "sha256": "8da2cddca929d71e52bb27ae6ecb44c17298780a631a50a5d9b53c6c65d9ee8d"
+    "sha256": "8da2cddca929d71e52bb27ae6ecb44c17298780a631a50a5d9b53c6c65d9ee8d",
+    "module": "waveform.training.stages.contrast"
   },
-  "bonus42/3.pt": {
+  "runs/spectral/shared.pt": {
     "inputs": [
-      "bonus32/long/3600.pt",
-      "bonus37/perceptual/3194.pt",
-      "bonus40/contrast/3194.pt"
+      "runs/spectral/long_context/3600.pt",
+      "runs/spectral/feature_matching/3194.pt",
+      "runs/spectral/contrast/3194.pt"
     ],
     "coeff": [
       0.1,
@@ -211,10 +211,9 @@
     "method": "linear",
     "sha256": "db70a0963fb82fe36494fcbcdd8525a2e3b242557c0f5ea90ba704c1afb0f675"
   },
-  "bonus50/pitch/3194.pt": {
-    "script": "bonus50/train50.py",
+  "runs/spectral/pitch/3194.pt": {
     "args": {
-      "out": "bonus50/pitch",
+      "out": "runs/spectral/pitch",
       "device": "cuda",
       "width": 192,
       "depth": 12,
@@ -229,14 +228,14 @@
       "elc": 0.6,
       "gan": 0.125,
       "seed": 14855,
-      "init": "bonus42/3.pt"
+      "init": "runs/spectral/shared.pt"
     },
-    "sha256": "7d9f1dabc2e7327f71a06f2da868a7f6f53b115063b5782562a64618de9e66d4"
+    "sha256": "7d9f1dabc2e7327f71a06f2da868a7f6f53b115063b5782562a64618de9e66d4",
+    "module": "waveform.training.stages.pitch"
   },
-  "bonus49/robust/6388.pt": {
-    "script": "bonus49/train49.py",
+  "runs/spectral/noise/6388.pt": {
     "args": {
-      "out": "bonus49/robust",
+      "out": "runs/spectral/noise",
       "device": "cuda",
       "width": 192,
       "depth": 12,
@@ -251,15 +250,16 @@
       "elc": 0.6,
       "gan": 0.17,
       "seed": 13317,
-      "init": "bonus42/3.pt"
+      "init": "runs/spectral/shared.pt"
     },
-    "sha256": "f0a934ef792d3caf43a4fd395ad2a7f41fd198f77c35525b525c11a60ffed353"
+    "sha256": "f0a934ef792d3caf43a4fd395ad2a7f41fd198f77c35525b525c11a60ffed353",
+    "module": "waveform.training.stages.noise"
   },
-  "bonus56/3.pt": {
+  "runs/spectral/final.pt": {
     "inputs": [
-      "bonus42/3.pt",
-      "bonus50/pitch/3194.pt",
-      "bonus49/robust/6388.pt"
+      "runs/spectral/shared.pt",
+      "runs/spectral/pitch/3194.pt",
+      "runs/spectral/noise/6388.pt"
     ],
     "coeff": [
       0.0,

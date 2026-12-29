@@ -1,4 +1,4 @@
-"""Verify the six private release files and check incremental CPU inference."""
+"""Verify the six released checkpoints and check incremental CPU inference."""
 import hashlib
 import json
 from pathlib import Path
@@ -69,7 +69,7 @@ def main():
     if '--dev' in sys.argv:
         from zipfile import ZipFile
         from speechpred.data import read_audio
-        ids = json.loads(Path('bonus6/panels.json').read_text())['dev']
+        ids = json.loads(Path('waveform/panels.json').read_text())['dev']
         rows = json.loads(Path('data/manifests/wsjcam0.json').read_text())['records']
         valid = {r['id']: r['member'] for r in rows if r['split'] == 'valid'}
         with ZipFile('data/raw/final_proj_wsj0.zip') as z:

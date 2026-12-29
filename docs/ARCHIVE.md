@@ -11,7 +11,7 @@
 
 ## Six inference checkpoints
 
-From the repository root, in the [full environment](../REPRODUCING.md), use an authenticated GitHub CLI account with access to this private repository.
+From the repository root, in the [full environment](../REPRODUCING.md), use GitHub CLI to download the published checkpoints.
 
 ```bash
 gh release download v1.0.0 -D checkpoints
@@ -25,7 +25,7 @@ The verifier checks [SHA-256 digests](SHA256SUMS), loads each model strictly on 
 | --- | --- | --- |
 | `encodec-lm.pt`, `facodec-lm.pt` | Discrete LMs, epoch 35 | Original [block checkpoints](../evidence/block_protocol.json) |
 | `token.pt`, `emb.pt`, `repair.pt` | One-hop FACodec predictors, epochs 28, 32 and 29 | Inference exports from the [frozen originals](../evidence/frozen.json). Each contains the validation-selected `weights` and epoch `at`. Removing optimizer and training state changes file hashes. |
-| `spectral.pt` | Direct spectral predictor | Original [selected blend](../waveform/evidence/system.json), previously named `bonus56/3.pt` |
+| `spectral.pt` | Direct spectral predictor | Original [selected blend](../waveform/evidence/system.json), available for evaluation with `--weights checkpoints/spectral.pt` |
 
 See [the loader](../archive/verify.py) for exact model constructors. The one-hop exports are intended for inference and cannot resume training. Raw audio and third-party pretrained weights are excluded. Full audio evaluation still requires authorized data access. The harmonic comparator and exploratory models are preserved as measurements only.
 

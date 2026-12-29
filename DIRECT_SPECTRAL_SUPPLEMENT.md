@@ -37,21 +37,21 @@ python waveform/evaluate.py --device cuda --split reserve --output confirmation.
 python waveform/evaluate.py --device cuda --split test --output test.jsonl
 ```
 
-Run the last command only after independently checking confirmation. Use new output filenames. Use --limit 2 with dev for a quick check. The supplied recipe fixes the decision, so do not retune using these outputs. To score existing weights, pass --weights PATH to evaluate.py. The default path is bonus56/3.pt.
+Run the last command only after independently checking confirmation. Use new output filenames. Use --limit 2 with dev for a quick check. The supplied recipe fixes the decision, so do not retune using these outputs. To score existing weights, pass --weights PATH to evaluate.py. The default path after training is `runs/spectral/final.pt`. For the [released weights](docs/ARCHIVE.md), add `--weights checkpoints/spectral.pt` to each evaluation command.
 
-The recipe retains the original cosine schedules, batch sizes, seeds and intermediate checkpoint choices. Even if the next stage takes an early checkpoint, the full schedule is run. The original workflow mixed CUDA and Apple MPS stages and scored on MPS. Omit --device for the recorded training devices and use --stage PATH with each output key in JSON order to run one stage at a time on the appropriate host, copying the required checkpoints between hosts. Device changes and nondeterministic kernels can change results. Use a clean checkout for retraining. Each numbered folder groups code by training stage. Stage 42 combines shared ancestors and stage 56 averages parameters from the pitch and noise branches. Stage 49 augments training inputs only. At evaluation the filter uses history and the forecast only. The loss from [torch-pesq](https://pypi.org/project/torch-pesq/0.1.2/) is distinct from the evaluation PESQ implementation. The period critics draw on [HiFi-GAN](https://arxiv.org/abs/2010.05646).
+The recipe retains the original cosine schedules, batch sizes, seeds and intermediate checkpoint choices. Even if the next stage takes an early checkpoint, the full schedule is run. The original workflow mixed CUDA and Apple MPS stages and scored on MPS. Omit --device for the recorded training devices and use --stage PATH with each output key in JSON order to run one stage at a time on the appropriate host, copying the required checkpoints between hosts. Device changes and nondeterministic kernels can change results. Use a clean checkout for retraining. The [training modules](waveform/training) produce a shared checkpoint and then average the pitch and noise branches. Noise augmentation applies to training inputs only. Archived evidence retains the original run identifiers for traceability. At evaluation the filter uses history and the forecast only. The loss from [torch-pesq](https://pypi.org/project/torch-pesq/0.1.2/) is distinct from the evaluation PESQ implementation. The period critics draw on [HiFi-GAN](https://arxiv.org/abs/2010.05646).
 
 The distributed training code covers the selected system's ancestry. The other screening candidates and earlier feedback comparison are supplied as per-utterance scores for numerical analysis. The final [inference weights](docs/ARCHIVE.md) are available separately. Third-party assets, intermediate checkpoints, audio and unrelated exploratory branches are omitted.
 
 ### Attention comparison on development data
 
-The optional larger network takes the shared stage 42 checkpoint. The five snapshots in waveform/evidence/attention.csv correspond to 4, 8, 12, 16 and 20 passes. After rebuilding stage 42, run the following commands in the same environment. The train script writes the five moving-average checkpoints. Keep this comparison on development only.
+The optional larger network takes the shared checkpoint. The five snapshots in waveform/evidence/attention.csv correspond to 4, 8, 12, 16 and 20 passes. After producing `runs/spectral/shared.pt`, run the following commands in the same environment. The train script writes the five moving-average checkpoints. Keep this comparison on development only.
 
 ```bash
-export PYTHONPATH=.:bonus6:bonus5:bonus7:bonus12:bonus20:bonus45:bonus47
-python bonus48/train48.py bonus48/memory --init bonus42/3.pt --frames 64 --steps 31940 --every 6388 --bs 8 --lr .000095 --gan .130 --seed 12207
+export PYTHONPATH=.
+python -m waveform.training.stages.attention runs/spectral/attention --init runs/spectral/shared.pt --frames 64 --steps 31940 --every 6388 --bs 8 --lr .000095 --gan .130 --seed 12207
 for i in 6388 12776 19164 25552 31940
 do
-    python waveform/evaluate.py --device cuda --weights "bonus48/memory/$i.pt" --split dev --output "attention_$i.jsonl"
+    python waveform/evaluate.py --device cuda --weights "runs/spectral/attention/$i.pt" --split dev --output "attention_$i.jsonl"
 done
 ```
