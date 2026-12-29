@@ -1,0 +1,27 @@
+[model]
+width = 256
+heads = 8
+blocks = 4
+expansion = 4
+dropout = 0.1
+output_rank = 128
+
+[train]
+seed = 1443
+context_ms = 1000
+batch_size = 32
+epochs = 35
+learning_rate = 0.0006
+weight_decay = 0.01
+grad_clip = 3.0
+plateau_patience = 2
+early_stop_patience = 6
+min_epochs = 12
+checkpoint_every = 400
+dtype = "float32"
+
+[evaluation]
+context_ms = 1000
+block_ms = 200
+full_oracle = true
+batch_size = 12

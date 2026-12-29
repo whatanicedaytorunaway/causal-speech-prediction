@@ -1,0 +1,17 @@
+{
+  "train": {
+    "utterances": 12776,
+    "speakers": 101,
+    "hours": 24.913741302083334
+  },
+  "valid": {
+    "utterances": 1206,
+    "speakers": 10,
+    "hours": 2.241969409722222
+  },
+  "test": {
+    "utterances": 651,
+    "speakers": 8,
+    "hours": 1.4835869097222223
+  }
+}

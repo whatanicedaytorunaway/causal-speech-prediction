@@ -1,0 +1,22 @@
+{
+  "encodec": {
+    "split": "test",
+    "context_ms": 1000,
+    "forecast_ms": 200.0,
+    "forecast_frames": 15,
+    "best_epoch": 35,
+    "checkpoint_sha256": "f614e1b0982fc3cbafa42788b1877bcf978f744e613341be247e7d7c0b94a240",
+    "utterances": 651,
+    "forecast_blocks": 23147
+  },
+  "facodec": {
+    "split": "test",
+    "context_ms": 1000,
+    "forecast_ms": 200.0,
+    "forecast_frames": 16,
+    "best_epoch": 35,
+    "checkpoint_sha256": "11c5b6782678d66560140d93f014b2e3f0d7fd26f60e85908b037969979811c9",
+    "utterances": 651,
+    "forecast_blocks": 23147
+  }
+}

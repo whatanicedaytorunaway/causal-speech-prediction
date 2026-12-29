@@ -1,0 +1,272 @@
+{
+  "bonus7/cuda/30000.pt": {
+    "script": "bonus7/fit.py",
+    "args": {
+      "out": "bonus7/cuda",
+      "device": "cuda",
+      "width": 192,
+      "depth": 12,
+      "temporal": 1,
+      "frames": 32,
+      "bs": 16,
+      "n": 12776,
+      "steps": 30000,
+      "every": 3000,
+      "lr": 0.00065,
+      "bark": 1.4,
+      "elc": 0.6,
+      "gan": 0.0,
+      "seed": 7251,
+      "init": ""
+    },
+    "sha256": "1f3fcb4cc4dd55c21bdfcdff88c5cfbeaf7a6b66b4e683c85a44648ce3b5bcab"
+  },
+  "bonus7/adv/15000.pt": {
+    "script": "bonus7/fit.py",
+    "args": {
+      "out": "bonus7/adv",
+      "device": "cuda",
+      "width": 192,
+      "depth": 12,
+      "temporal": 1,
+      "frames": 32,
+      "bs": 16,
+      "n": 12776,
+      "steps": 15000,
+      "every": 3000,
+      "lr": 0.00014,
+      "bark": 1.4,
+      "elc": 0.6,
+      "gan": 0.06,
+      "seed": 7251,
+      "init": "bonus7/cuda/30000.pt"
+    },
+    "sha256": "d92b736c35d07d528e74085a6a3ac69c81f1b65c175668dbf7c0e55cf591b833"
+  },
+  "bonus14/joint/9000.pt": {
+    "script": "bonus14/train14.py",
+    "args": {
+      "out": "bonus14/joint",
+      "device": "cuda",
+      "width": 192,
+      "depth": 12,
+      "temporal": 1,
+      "frames": 32,
+      "bs": 12,
+      "n": 12776,
+      "steps": 18000,
+      "every": 3000,
+      "lr": 8e-05,
+      "bark": 1.4,
+      "elc": 0.6,
+      "gan": 0.025,
+      "seed": 7251,
+      "init": "bonus7/adv/15000.pt"
+    },
+    "sha256": "b9e0af74542806984d14ad05db7bd43850db829a43e5c51d9e471b3b3d8fdf88"
+  },
+  "bonus19/mixed/2500.pt": {
+    "script": "bonus19/train19.py",
+    "args": {
+      "out": "bonus19/mixed",
+      "device": "mps",
+      "width": 192,
+      "depth": 12,
+      "temporal": 1,
+      "frames": 32,
+      "bs": 4,
+      "n": 4096,
+      "steps": 2500,
+      "every": 1250,
+      "lr": 3.5e-05,
+      "bark": 1.4,
+      "elc": 0.6,
+      "gan": 0.035,
+      "seed": 7499,
+      "init": "bonus14/joint/9000.pt"
+    },
+    "sha256": "623f595dae7fc4d7e1f99fdce0142e480b1826d538d64f67f243a1b1e1528032"
+  },
+  "bonus20/mixed/2500.pt": {
+    "script": "bonus20/train20.py",
+    "args": {
+      "out": "bonus20/mixed",
+      "device": "mps",
+      "width": 192,
+      "depth": 12,
+      "temporal": 1,
+      "frames": 32,
+      "bs": 4,
+      "n": 4096,
+      "steps": 2500,
+      "every": 1250,
+      "lr": 2.5e-05,
+      "bark": 1.4,
+      "elc": 0.6,
+      "gan": 0.065,
+      "seed": 7943,
+      "init": "bonus19/mixed/2500.pt"
+    },
+    "sha256": "2758ef51dae7ae29360ad9ca160db58085ed55f4eb64cd6c0cb4ff6d9769f278"
+  },
+  "bonus21/mixed/2500.pt": {
+    "script": "bonus21/train21.py",
+    "args": {
+      "out": "bonus21/mixed",
+      "device": "mps",
+      "width": 192,
+      "depth": 12,
+      "temporal": 1,
+      "frames": 64,
+      "bs": 3,
+      "n": 4096,
+      "steps": 2500,
+      "every": 1250,
+      "lr": 2.5e-05,
+      "bark": 1.4,
+      "elc": 0.6,
+      "gan": 0.065,
+      "seed": 7987,
+      "init": "bonus20/mixed/2500.pt"
+    },
+    "sha256": "d2d6b830f44c19e7068f63c9d94ad2fe6096e92f273aa56b38b32c1d9554f30a"
+  },
+  "bonus32/long/3600.pt": {
+    "script": "bonus32/train32.py",
+    "args": {
+      "out": "bonus32/long",
+      "device": "cuda",
+      "width": 192,
+      "depth": 12,
+      "temporal": 1,
+      "frames": 96,
+      "bs": 4,
+      "n": 12776,
+      "steps": 3600,
+      "every": 900,
+      "lr": 2.5e-05,
+      "bark": 1.4,
+      "elc": 0.6,
+      "gan": 0.095,
+      "seed": 9137,
+      "init": "bonus21/mixed/2500.pt"
+    },
+    "sha256": "cf53f73709b3e9c64352b7d2c76269e3f70096e8dd19f26a5e22eab950f09984"
+  },
+  "bonus37/perceptual/3194.pt": {
+    "script": "bonus37/train37.py",
+    "args": {
+      "out": "bonus37/perceptual",
+      "device": "mps",
+      "width": 192,
+      "depth": 12,
+      "temporal": 1,
+      "frames": 48,
+      "bs": 4,
+      "n": 12776,
+      "steps": 9582,
+      "every": 3194,
+      "lr": 1.6e-05,
+      "bark": 1.4,
+      "elc": 0.6,
+      "gan": 0.113,
+      "seed": 9456,
+      "init": "bonus32/long/3600.pt"
+    },
+    "sha256": "ecfaa586fc6dfad5fe5613a04e1236694e3966d2a80fad0071fdbdbf7f702792"
+  },
+  "bonus40/contrast/3194.pt": {
+    "script": "bonus40/train40.py",
+    "args": {
+      "out": "bonus40/contrast",
+      "device": "mps",
+      "width": 192,
+      "depth": 12,
+      "temporal": 1,
+      "frames": 64,
+      "bs": 4,
+      "n": 12776,
+      "steps": 19164,
+      "every": 3194,
+      "lr": 1.6e-05,
+      "bark": 1.4,
+      "elc": 0.6,
+      "gan": 0.155,
+      "seed": 9511,
+      "init": "bonus32/long/3600.pt"
+    },
+    "sha256": "8da2cddca929d71e52bb27ae6ecb44c17298780a631a50a5d9b53c6c65d9ee8d"
+  },
+  "bonus42/3.pt": {
+    "inputs": [
+      "bonus32/long/3600.pt",
+      "bonus37/perceptual/3194.pt",
+      "bonus40/contrast/3194.pt"
+    ],
+    "coeff": [
+      0.1,
+      0.3,
+      0.6
+    ],
+    "method": "linear",
+    "sha256": "db70a0963fb82fe36494fcbcdd8525a2e3b242557c0f5ea90ba704c1afb0f675"
+  },
+  "bonus50/pitch/3194.pt": {
+    "script": "bonus50/train50.py",
+    "args": {
+      "out": "bonus50/pitch",
+      "device": "cuda",
+      "width": 192,
+      "depth": 12,
+      "temporal": 1,
+      "frames": 96,
+      "bs": 8,
+      "n": 12776,
+      "steps": 25552,
+      "every": 3194,
+      "lr": 2e-05,
+      "bark": 1.4,
+      "elc": 0.6,
+      "gan": 0.125,
+      "seed": 14855,
+      "init": "bonus42/3.pt"
+    },
+    "sha256": "7d9f1dabc2e7327f71a06f2da868a7f6f53b115063b5782562a64618de9e66d4"
+  },
+  "bonus49/robust/6388.pt": {
+    "script": "bonus49/train49.py",
+    "args": {
+      "out": "bonus49/robust",
+      "device": "cuda",
+      "width": 192,
+      "depth": 12,
+      "temporal": 1,
+      "frames": 64,
+      "bs": 8,
+      "n": 12776,
+      "steps": 31940,
+      "every": 6388,
+      "lr": 2.7e-05,
+      "bark": 1.4,
+      "elc": 0.6,
+      "gan": 0.17,
+      "seed": 13317,
+      "init": "bonus42/3.pt"
+    },
+    "sha256": "f0a934ef792d3caf43a4fd395ad2a7f41fd198f77c35525b525c11a60ffed353"
+  },
+  "bonus56/3.pt": {
+    "inputs": [
+      "bonus42/3.pt",
+      "bonus50/pitch/3194.pt",
+      "bonus49/robust/6388.pt"
+    ],
+    "coeff": [
+      0.0,
+      0.35,
+      0.65
+    ],
+    "method": "linear",
+    "sha256": "1d6f6207947c5ca08bedac22016320ba7e926c7b6dcee7e60a924b9829349bf8"
+  }
+}

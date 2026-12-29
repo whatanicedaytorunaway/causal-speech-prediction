@@ -1,0 +1,69 @@
+{
+  "codec": "encodec",
+  "archive_sha256": "4667f75441fb4e942d7586a6b1a9f8080af884ed9595de94a6f6381d46106807",
+  "checkpoint_sha256": "f614e1b0982fc3cbafa42788b1877bcf978f744e613341be247e7d7c0b94a240",
+  "best_epoch": 35,
+  "split": "test",
+  "protocol": "native",
+  "context_frames": 75,
+  "forecast_frames": 1,
+  "forecast_ms": 13.333333333333334,
+  "context_ms": 1000,
+  "decode_warmup_frames": 15,
+  "systems": [
+    "lm",
+    "repeat",
+    "oracle",
+    "full_oracle"
+  ],
+  "limit": null,
+  "normalization": "current_prefix_peak_with_0.02_floor",
+  "requested_ids": null,
+  "evaluation_config": {
+    "context_ms": 1000,
+    "block_ms": 200,
+    "full_oracle": true,
+    "batch_size": 12
+  },
+  "codec_device": "mps",
+  "model_device": "mps",
+  "metrics_weights_sha256": {
+    "sig_bak_ovr.onnx": "269fbebdb513aa23cddfbb593542ecc540284a91849ac50516870e1ac78f6edd",
+    "model_v8.onnx": "9246480c58567bc6affd4200938e77eef49468c8bc7ed3776d109c07456f6e91"
+  },
+  "eligible_count": 651,
+  "ineligible_ids": [],
+  "token_agreement": {
+    "reference": "rolling_oracle",
+    "utterances": 651,
+    "windows": 351415,
+    "match_fraction": {
+      "lm": [
+        [
+          0.25168817494984563,
+          0.14575359617546205,
+          0.10816840487742413,
+          0.08490531138397621,
+          0.06023647254670404,
+          0.05774084771566382,
+          0.03863238621003657,
+          0.03495582146465006
+        ]
+      ],
+      "repeat": [
+        [
+          0.1108603787544641,
+          0.05969580126061779,
+          0.04276425309107466,
+          0.030086934251525973,
+          0.01937310587197473,
+          0.017808004780672425,
+          0.012762687989983352,
+          0.012190714682071056
+        ]
+      ]
+    }
+  },
+  "aggregate_inference_seconds": 6926.903978705028,
+  "utterances_scored": 651
+}

@@ -1,0 +1,21 @@
+{
+  "models": [
+    "token",
+    "emb",
+    "repair"
+  ],
+  "validation_delta": {
+    "stoi": 0.0077340479613813296,
+    "pesq": 0.03640186846256266,
+    "dnsmos": 0.17639001159369316
+  },
+  "hashes": {
+    "identity.json": "23851af54451a32ba586b7df37e966ceca1b15bcd4ca9c98c0e4ba14890cde24",
+    "validation.json": "12d4c670173b1a9a8a166a9e569349b02d939a58a1aeddd432ff9598a1c7688d",
+    "index.json": "33d3efdea2041d1a96495c801da5d60791673b4f0cfc3ac97ff39a869731cf61",
+    "token.pt": "47f561c1620fdcf1c419932e710ed6feb73a3908af1795c680e50786a09e9c2a",
+    "emb.pt": "318124f2530bb0f950cfc0382779458eb8a3d5ca7c9aad914040554e3419cf05",
+    "repair.pt": "d11f1ecbb5279bda407a4ef4eb2a45cf941db694723a1538ec4401e82ff2c0ba",
+    "evaluation_identity.json": "fe668b468baca6fa6b85c5ea9aaa9a6ec562b14f2957960949717bcdead4ff35"
+  }
+}

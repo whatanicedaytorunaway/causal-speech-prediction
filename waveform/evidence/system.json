@@ -1,0 +1,15 @@
+{
+  "model": "bonus56/3.pt",
+  "original_hashes": {
+    "bonus_locked/measure.py": "dd1427d9a819590d3b9573727472b61027b88d496d6ed3b374cd8a17d3eb8cd5",
+    "bonus_locked/inference.py": "40d64aa573432c807e9e4eb448fa982572c736465d443290b431c54d23aea4fc",
+    "bonus6/panels.json": "28d83216b8fcf0ad24138021a8aa97d83aa521065bfd924c332152994fb940ef",
+    "data/manifests/wsjcam0.json": "58f449c5174bfb80900f9015a1b1aba2027111a28838afd95750c8ab455cb183",
+    "speechpred/data.py": "74bb8d068c4316c1a6f924ee16c03fb45fd0a924f32af84ff67882a944ee4cbe",
+    "speechpred/metrics.py": "1ece0f53e416a13bc3981f7061b9f475e7687bad075683991fbf6e13f677d405",
+    "artifacts/weights/DNSMOS/sig_bak_ovr.onnx": "269fbebdb513aa23cddfbb593542ecc540284a91849ac50516870e1ac78f6edd",
+    "artifacts/weights/DNSMOS/model_v8.onnx": "9246480c58567bc6affd4200938e77eef49468c8bc7ed3776d109c07456f6e91",
+    "bonus56/3.pt": "1d6f6207947c5ca08bedac22016320ba7e926c7b6dcee7e60a924b9829349bf8"
+  },
+  "earlier_system": "wide55_selected"
+}
