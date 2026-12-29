@@ -1,0 +1,15 @@
+\begin{table}[t]
+\caption{One-hop test results (12.5\,ms, 651 utterances). Gains compare direct spectral prediction with harmonic forecasting using observed-error feedback. Intervals use paired speaker resampling.}
+\label{tab:spectral}
+\centering
+\setlength{\tabcolsep}{2pt}
+\begin{tabular*}{\columnwidth}{@{\extracolsep{\fill}}lrrrr@{}}
+\toprule
+Metric & Harmonic & Direct & Gain & 95\% CI \\
+\midrule
+STOI & .7908 & .8532 & +.0624 & [.0578,.0676] \\
+PESQ-WB & 2.0183 & 2.5852 & +.5668 & [.4289,.7135] \\
+OVR & 2.5482 & 2.8894 & +.3412 & [.2872,.4025] \\
+\bottomrule
+\end{tabular*}
+\end{table}

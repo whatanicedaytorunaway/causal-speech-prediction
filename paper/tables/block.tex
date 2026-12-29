@@ -1,0 +1,21 @@
+\begin{table}[t]
+\caption{Matched 200\,ms test, 651 utterances. E is EnCodec and F is FACodec. Oracle rows use the reference audio.}
+\label{tab:block}
+\centering
+\setlength{\tabcolsep}{4pt}
+\begin{tabular*}{\columnwidth}{@{\extracolsep{\fill}}lrrr@{}}
+\toprule
+System & STOI & PESQ-WB & OVR \\
+\midrule
+E repeat & .1795 & 1.0762 & 1.9633 \\
+E LM & .2370 & 1.0572 & 1.9424 \\
+F repeat & .1900 & 1.0822 & 2.5058 \\
+F LM & .2158 & 1.0610 & 2.7900 \\
+\midrule
+E local oracle & .9042 & 2.6458 & 2.7883 \\
+E full oracle & .9086 & 2.8306 & 2.8044 \\
+F local oracle & .8623 & 2.0370 & 2.9721 \\
+F full oracle & .8938 & 2.5521 & 3.0440 \\
+\bottomrule
+\end{tabular*}
+\end{table}

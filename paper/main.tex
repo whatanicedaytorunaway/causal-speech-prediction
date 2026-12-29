@@ -1,0 +1,131 @@
+\documentclass[10pt,letterpaper]{article}
+\usepackage{spconf}
+\usepackage[T1]{fontenc}
+\usepackage{amsmath,booktabs,graphicx,url}
+\usepackage[hidelinks]{hyperref}
+\hypersetup{pdftitle={Autoregressive Speech Prediction with EnCodec and FACodec},pdfauthor={Tong Wu}}
+\urlstyle{same}
+\setcounter{topnumber}{1}
+\title{Autoregressive Speech Prediction with EnCodec and FACodec}
+\name{Tong Wu}
+\address{%
+School of Science and Engineering, The Chinese University of Hong Kong, Shenzhen}
+
+\begin{document}
+\maketitle
+\begin{abstract}
+We compare discrete autoregressive forecasts from EnCodec and FACodec on 651 paired WSJCAM0 test utterances. Both models improve STOI over last-frame repetition at 200\,ms. FACodec leads by 0.848 DNSMOS OVR, while EnCodec leads by 0.021 STOI. At 12.5\,ms, boundary correction estimates a revised FACodec warm-up frame from past audio. It gains 0.0070 STOI, 0.0258 PESQ-WB and 0.1290 DNSMOS OVR over the Emb+Token2Emb baseline. A fixed-forecast ablation isolates the effect of the warm-up revision. In a separate one-hop experiment, direct spectral prediction gains 0.0624 STOI, 0.5668 PESQ-WB and 0.3412 DNSMOS OVR over harmonic forecasting with observed-error feedback.
+\end{abstract}
+\begin{keywords}
+Speech prediction, neural audio codecs, autoregressive modeling, causal Transformer
+\end{keywords}
+
+\section{Introduction}
+We apply self-supervised next-token prediction to speech. A causal Transformer learns from the recording itself, using past codec tokens to predict the next frame's indices. With a noncausal encoder, those past tokens can change as new audio arrives.
+
+We make three contributions. First, we compare EnCodec and FACodec autoregressive LMs under matched observation windows, forecast durations and reference audio, using last-frame repetition as a control. Second, we introduce FACodec boundary correction, which predicts an updated decoder warm-up frame, and isolate its effect at fixed forecast tokens. Third, we extend one-hop prediction to complex spectra and test the resulting waveform against a harmonic forecasting baseline.
+
+\section{Related Work}
+EnCodec represents successive residuals by vector quantization~\cite{defossez2023}. FACodec separates prosody, content and residual tokens and supplies timbre separately~\cite{ju2024}. Wang et al.~\cite{wang2026} apply a Transformer~\cite{vaswani2017} to short-term speech prediction. Their Token2Token ablation classifies the next indices, whereas their main Emb+Token2Emb system combines acoustic embeddings with discrete inputs and predicts a continuous embedding before quantization. We use discrete classification for the codec comparison and a separately trained Emb+Token2Emb baseline with matched training origins for boundary correction.
+
+\begin{figure*}[t]
+ \centering
+ \includegraphics[width=\textwidth]{figures/codec-pipeline.pdf}
+ \caption{Discrete inference with either frozen codec and its own causal LM. Feedback appends each predicted token tuple before the next step. The observed warm-up is removed after decoding. The clean target enters only reference-based scoring.}
+ \label{fig:pipeline}
+\end{figure*}
+
+\section{Method}
+\subsection{Discrete Codec Language Models}
+Both codecs are frozen. The causal 24\,kHz EnCodec operates at 6\,kb/s and uses eight codebooks with a 320-sample hop (13.33\,ms). FACodec operates at 16\,kHz with a 200-sample hop (12.5\,ms) and six codebooks: one prosody, two content and three residual. All codebooks contain 1,024 entries. For the tuple $\mathbf z_t=(z_{t,1},\ldots,z_{t,Q})$ at frame $t$, the model input is
+\begin{equation}
+ \mathbf u_t=\mathbf p_t+Q^{-1/2}\sum_{q=1}^Q E_q[z_{t,q}],
+\end{equation}
+where $E_q$ is a learned lookup table and $\mathbf p_t$ is a sinusoidal position vector. Each LM has four pre-normalized blocks with eight-head causal self-attention, width 256, a 1,024-unit GELU feed-forward layer and dropout 0.1. A final layer normalization and two affine maps with an intermediate width of 128 yield $Q$ parallel categorical distributions. Teacher forcing minimizes the next-token cross-entropy on valid positions $\mathcal I$:
+\begin{equation}
+ \mathcal L_{\mathrm{CE}}=-\frac{1}{Q|\mathcal I|}
+ \sum_{t\in\mathcal I}\sum_{q=1}^Q
+ \log p_{\theta,q}(z_{t+1,q}\mid\mathbf z_{\le t}).
+ \label{eq:ce}
+\end{equation}
+Histories lie within the current window (at most 75 or 80 input frames). The training targets are obtained from whole-utterance tokenizations with utterance peak normalization. Shifted window boundaries cover every adjacent pair once per epoch. No transcripts are used.
+
+\subsection{Autoregressive Forecasting and Decoding}
+At each origin we crop the last second of real audio and scale it by $s=\max(0.02,\lVert x\rVert_\infty)$ before encoding (Fig.~\ref{fig:pipeline}). EnCodec resamples this crop to 24\,kHz. FACodec extracts timbre from the observed crop. At each step the LM appends the codebook-wise argmax tuple and slides the history. It takes 15 or 16 steps to forecast 200\,ms. For decoding, we prepend 200\,ms of observed codes, remove the corresponding samples after synthesis, and restore the past scale on the aligned 16\,kHz output. Repetition copies the final observed tuple for the entire block. A local oracle instead encodes the true continuation along with the past for the target indices, leaving the warm-up and timbre unchanged. A full-utterance oracle reconstructs from the entire recording and has access to its context and scale.
+
+\subsection{FACodec Boundary Correction}
+Let $x$ be the observed second and $y$ the next 200 samples. We encode the cropped history as $(e_1,\ldots,e_{80})=F(x/s)$. A separate pass supplies the labels
+\begin{equation}
+ (b^*,a^*)=F\bigl(\mathrm{clip}([x,y]/s)\bigr)_{80:81}.
+\end{equation}
+The slice takes both positions and clipping is to $[-1,1]$. Both labels use the past scale. Strict Token2Token quantizes $a^*$ for the hard label and applies Eq.~\eqref{eq:ce} only at the final history position.
+
+The embedding model adds a learned affine projection of $e_t$ to $\mathbf u_t$. From the final normalized state $h$, it predicts $\hat a=W_a h+d_a$. Let $Z_q(v)$ be the 256-dimensional contribution of codebook $q$ before summation. Following the pre/post-quantization loss in~\cite{wang2026}, with $D=256$,
+\begin{equation}
+ \ell(v,w)=\frac{\lVert v-w\rVert_1}{D}
+ +\frac{0.2}{QD}\sum_q\lVert Z_q(v)-Z_q(w)\rVert_1 .
+\end{equation}
+We freeze the codec and use straight-through gradients. The Emb+Token2Emb baseline minimizes $\ell(\hat a,a^*)$. Correction adds a head with 65,792 parameters
+\begin{align}
+ \hat b&=e_{80}+W_b h+d_b,\\
+ \mathcal L_{\mathrm{corr}}&=\ell(\hat a,a^*)+0.5\ell(\hat b,b^*).
+\end{align}
+We quantize both estimates and replace only the final slot of the 16-frame decoder warm-up with the revised tuple (Fig.~\ref{fig:boundary}). The forecast uses only $x$ and does not change previously emitted samples. Correction off restores the original warm-up tuple at fixed weights, with the same forecast codes, timbre and scale.
+
+\begin{figure*}[t]
+ \centering
+ \includegraphics[width=.99\textwidth]{figures/boundary.pdf}
+ \caption{FACodec boundary correction at one hop. (a) One true hop changes boundary labels. (b) Both heads use past audio at inference. (c) Correction off and on use the same forecast IDs and differ in the last warm-up slot. The bottom strip gives test gains over the separately trained Emb+Token2Emb baseline.}
+ \label{fig:boundary}
+\end{figure*}
+
+\section{Experiments}
+\subsection{Shared Data and Scoring}
+The course WSJCAM0 release~\cite{robinson1995} has 12,776 training utterances (24.91\,h, 101 speakers), 1,206 validation utterances (10 speakers) and 651 test utterances (8 speakers). Speaker IDs and decoded waveform hashes do not overlap across splits. Starting after the first second, we concatenate complete predictions, refreshing the past with real audio at each block or hop origin. We discard the incomplete tail. STOI~\cite{taal2011} and wideband PESQ~\cite{rix2001} use aligned 16\,kHz targets. DNSMOS P.835 OVR~\cite{reddy2022} uses the forecast alone. Means weight utterances equally. Paired 95\% percentile intervals resample speakers with all their utterances, using 4,000 draws for codec experiments and 20,000 for the spectral study. These intervals capture speaker sampling, with training variability held fixed.
+
+\subsection{Matched 200 ms Discrete Forecasts}
+We train both LMs from scratch with FP32 AdamW~\cite{loshchilov2019}, batch size 32, initial rate $6\times10^{-4}$, weight decay 0.01, gradient clipping at 3 and seed 1443. With the 35-epoch schedule the best validation cross-entropies were 4.676 (EnCodec) and 4.349 (FACodec), both at epoch 35. A five-epoch continuation gave only small validation STOI changes ($-.0031$ and $+.0120$, respectively, with both intervals overlapping zero). We report the original checkpoints on 23,147 matched test blocks.
+
+\input{tables/block}
+\input{tables/paired}
+
+Tables~\ref{tab:block} and~\ref{tab:paired} show that both LMs improve STOI over repetition and reduce PESQ-WB by about .02. FACodec yields higher DNSMOS but lower STOI than EnCodec. Of the .848 OVR difference, .543 is already present between the repetition controls. The comparison measures two complete systems with different token rates and decoders. It does not isolate the effect of factorization.
+
+The local-oracle STOI gaps are .667 for EnCodec and .647 for FACodec. FACodec gains .515 PESQ-WB from local to full-utterance reconstruction, implicating synthesis context and conditioning as well as token accuracy. Agreement with local-oracle tokens falls from 9.64\% to 1.94\% for EnCodec and from 3.69\% to 0.57\% for FACodec between the first and last steps, as prediction distance grows and generated history replaces observed codes.
+
+\subsection{One-Hop FACodec Boundary Study}
+In a probe of one validation midpoint per utterance, appending one true hop at fixed scale preserved 88 of 1,200 indices (7.3\%) and none of the 200 boundary tuples. To test whether this instability matters in synthesis, we train the strict classifier, embedding and correction models on the same 1,630,678 origins (up to 128 per utterance) with seed 1443 and a budget of 32 epochs. AdamW uses batch size 256, initial rate $6\times10^{-4}$, weight decay .01 and gradient clipping at 3. We halve the rate after three epochs without a validation improvement exceeding $10^{-4}$. The selected epochs are 28, 32 and 29, respectively, based on each model's own objective over 9,648 fixed validation origins.
+
+On 200 validation utterances, correction improves STOI, PESQ-WB and OVR over the Emb+Token2Emb baseline by .0077, .0364 and .1764. On the 651 test utterances (374,876 hops), the final system improves on the Initial Discrete LM by 22.3\% STOI, 19.1\% PESQ-WB and 54.8\% OVR. These relative gains span strict-prefix training, changes in supervision and optimization, embedding regression and decoder boundary correction.
+
+\input{tables/boundary}
+
+Against the Emb+Token2Emb baseline, the final system gains .0070 STOI, .0258 PESQ-WB and .1290 OVR (Fig.~\ref{fig:boundary}), improving all three measures for all eight speakers. At identical forecast IDs, correction on minus correction off gains .0073 STOI $[.0055,.0092]$, .0280 PESQ-WB $[.0187,.0371]$ and .1299 OVR $[.0938,.1655]$. Correction off scores close to the Emb+Token2Emb baseline, indicating that the revised warm-up accounts for most of the gain over that baseline.
+
+Both local oracles use the true next tuple. The revised oracle quantizes $b^*$ for the last warm-up slot and gains .0177 STOI, .1081 PESQ-WB and .1264 OVR. Full-utterance reconstruction adds .8870 PESQ-WB with different scale, timbre and synthesis context.
+
+\subsection{Comparison with Published One-Frame Results}
+\input{tables/literature}
+Table~\ref{tab:lit} compares single-hop scores. Our strict FACodec classifier scores .7191 STOI against .618 in Wang et al.'s Token2Token ablation. Direct spectral prediction reaches .8532 STOI (95\% CI $[.8400,.8660]$), alongside .849 for their main model. Our EnCodec LM scores .7044 STOI at 13.33\,ms, compared with .616 at their 20\,ms hop. Wang et al. use 4\,s training crops and 200 epochs. The nominal test subset and count align, with utterance identity and scoring equivalence unverified.
+
+\section{Extension: Direct Spectral Prediction}
+To study one-hop prediction without a codec boundary, we extrapolate complex spectra at two resolutions (200 and 400 samples). For the latest and preceding normalized coefficients $q,r$, $q^2\bar r/(|q|^2+0.05)$ continues the last phase increment. A 1.79M-parameter residual network sees 27 observed hops and predicts a complex residual and coefficients for the two phase estimates. We invert the spectrum and apply a gain filter derived from the observed second. Waveform and spectral losses are followed by perceptual and adversarial refinement~\cite{kong2020,proxy}. Training and selection details are in the companion Markdown.
+
+\input{tables/spectral}
+On the separate confirmation panel of 200 utterances from the same validation speakers, the direct model scores .8697 STOI, 2.6448 PESQ-WB and 2.8856 OVR. The spectral and codec systems differ in representation, training loss and optimization, so Table~\ref{tab:lit} compares complete systems.
+\newpage
+
+For each of the eight test speakers, direct spectral prediction improves mean STOI, PESQ-WB and DNSMOS OVR over harmonic forecasting with observed-error feedback (Table~\ref{tab:spectral}). Speaker-level PESQ-WB gains range from .265 to .881. On 40 development utterances, the gain filter raises OVR from 2.743 to 2.858 and reduces PESQ-WB from 2.707 to 2.586, illustrating the trade-off between blind quality and reference fidelity.
+
+\section{Conclusion and Own Remarks}
+Both discrete LMs improve STOI over last-frame repetition at 200\,ms. EnCodec leads on intelligibility and FACodec on blind quality, with similar PESQ-WB. At one FACodec hop, revising a single warm-up tuple improves all three metrics with the forecast IDs held fixed, showing that the synthesis boundary matters alongside token accuracy. Direct spectral prediction also improves all three measures over harmonic forecasting with observed-error feedback.
+
+The distinction I would carry into a follow-up is between predicting the right representation and making it join smoothly to observed audio. I would compare training-time and inference-time codec boundaries before enlarging the LM, then hold the forecast length and synthesis context fixed when changing the autoregressive objective. Listening specifically at the join would help determine whether the remaining metric differences correspond to audible transitions.
+
+\smallskip\noindent\textbf{Acknowledgments.}
+We used the course audio release, EnCodec~\cite{encodecrepo}, Amphion code and weights~\cite{amphion,facoweights}, and Microsoft DNSMOS models~\cite{dnsrepo}. OpenAI Codex assisted with literature review, implementation, experiment execution, analysis, figures and writing.
+
+\clearpage
+\bibliographystyle{IEEEbib}
+\bibliography{refs}
+\end{document}

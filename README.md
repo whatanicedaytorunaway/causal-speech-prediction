@@ -1,5 +1,7 @@
 # Causal Speech Prediction with Neural Audio Codecs
 
+[Project report](paper/main.pdf) · [Findings and checkpoint guide](docs/ARCHIVE.md) · [Six trained models](https://github.com/whatanicedaytorunaway/causal-speech-prediction/releases/tag/v1.0.0)
+
 An independent PyTorch reimplementation of selected frame-wise prediction methods from [Wang, Yang & Wang (2026)](https://doi.org/10.1016/j.csl.2025.101892), with two extensions developed for this project.
 
 **Can speech quality improve even when the predicted tokens stay the same?** On 651 WSJCAM0 test utterances, revising one frame of FACodec decoder context improved three objective scores for each of eight speakers. A separate experiment explored forecasting the waveform directly from complex spectra.
@@ -85,4 +87,4 @@ The first script checks the codec results and prints `All checks passed`. The se
 - [waveform](waveform) contains the spectral recipe, inference and evaluation. The numbered `bonus*` directories retain the original training-stage names referenced by the recipe.
 - [tests](tests) checks causality, frame alignment, data integrity and model selection. Run `python -m unittest discover -s tests -v` in the full environment.
 
-This course research project includes per-utterance measurements and corpus identifiers. Recordings, trained checkpoints and pretrained weights are excluded. The included Amphion code retains its [upstream license](artifacts/sources/amphion/LICENSE). See [sources and acknowledgments](docs/SOURCES.md) for the dataset, prior work, third-party components and use of OpenAI Codex.
+This course research project includes per-utterance measurements and corpus identifiers. The private release holds six trained predictors. Recordings and third-party pretrained weights are excluded. The included Amphion code retains its [upstream license](artifacts/sources/amphion/LICENSE). See [sources and acknowledgments](docs/SOURCES.md) for the dataset, prior work, third-party components and use of OpenAI Codex.

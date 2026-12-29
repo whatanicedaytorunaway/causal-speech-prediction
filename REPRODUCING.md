@@ -1,6 +1,6 @@
 # Reproducing the experiments
 
-All commands run from the directory containing this file. The results supplied here are numerical records. For the main findings, see the [project overview](README.md). The archive excludes recordings, pretrained weights, trained checkpoints and feature caches. See [sources and licenses](docs/SOURCES.md). OpenAI Codex assisted with implementation, experimental execution, analysis, figures and writing.
+All commands run from the directory containing this file. The results supplied here are numerical records. For the main findings, see the [project overview](README.md). The Git tree excludes recordings, weights and feature caches. Selected project checkpoints are in the [private release](docs/ARCHIVE.md). See [sources and licenses](docs/SOURCES.md). OpenAI Codex assisted with implementation, experimental execution, analysis, figures and writing.
 
 ## Check the archived results without training
 

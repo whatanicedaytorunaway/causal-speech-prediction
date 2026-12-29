@@ -1,0 +1,21 @@
+\begin{table}[t]
+\caption{FACodec one-hop (12.5\,ms) test, 651 utterances. Correction off holds the correction checkpoint and forecast fixed.}
+\label{tab:boundary}
+\centering
+\begin{tabular*}{\columnwidth}{@{\extracolsep{\fill}}lrrr@{}}
+\toprule
+System & STOI & PESQ-WB & OVR \\
+\midrule
+Repeat & .7003 & 1.3350 & 2.0842 \\
+Initial Discrete LM & .6255 & 1.1667 & 1.5736 \\
+Strict Token2Token & .7191 & 1.2873 & 2.0530 \\
+Emb+Token2Emb baseline & .7582 & 1.3635 & 2.3064 \\
+Correction off & .7579 & 1.3613 & 2.3055 \\
+Correction on & .7652 & 1.3893 & 2.4354 \\
+\midrule
+Local oracle & .8182 & 1.5611 & 2.5464 \\
+Revised oracle & .8359 & 1.6692 & 2.6727 \\
+Full-utterance oracle & .8907 & 2.5562 & 3.0656 \\
+\bottomrule
+\end{tabular*}
+\end{table}

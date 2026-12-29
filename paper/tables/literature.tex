@@ -1,0 +1,21 @@
+\begin{table}[t]
+\caption{Single-hop forecasts. For the 651-utterance local test, PESQ is wideband and DNSMOS is OVR. Wang rows give published means~\cite{wang2026}.}
+\label{tab:lit}
+\centering
+\setlength{\tabcolsep}{3pt}
+\begin{tabular*}{\columnwidth}{@{\extracolsep{\fill}}lrrrr@{}}
+\toprule
+System & ms & STOI & PESQ & DNSMOS \\
+\midrule
+Local EnCodec LM & 13.33 & .7044 & 1.2771 & 1.8419 \\
+Local FACodec strict & 12.5 & .7191 & 1.2873 & 2.0530 \\
+Local FACodec corrected & 12.5 & .7652 & 1.3893 & 2.4354 \\
+Local direct spectral & 12.5 & .8532 & 2.5852 & 2.8894 \\
+\midrule
+Wang EnCodec (T4) & 20 & .616 & 2.923 & 3.416 \\
+Wang Token2Token (T3) & 12.5 & .618 & 2.424 & 2.714 \\
+Wang smaller model (T3) & 12.5 & .821 & 3.073 & 3.343 \\
+Wang main model (T2) & 12.5 & .849 & 3.221 & 3.558 \\
+\bottomrule
+\end{tabular*}
+\end{table}
